@@ -1,0 +1,27 @@
+Application, Window Text, Action Object, Object Text, Time(1 = 100 nanosec)
+dame2.a_Top, Text: a_Top, System.Windows.Forms.Button, Text: , 61717600
+dame2.b_InputPIN, Text: b_InputPIN, System.Windows.Forms.Button, Text: 0, 114044722
+dame2.b_InputPIN, Text: b_InputPIN, System.Windows.Forms.Button, Text: 8, 132460268
+dame2.b_InputPIN, Text: b_InputPIN, System.Windows.Forms.Button, Text: 0, 154823359
+dame2.b_InputPIN, Text: b_InputPIN, System.Windows.Forms.Button, Text: 3, 169135445
+dame2.b_InputPIN, Text: b_InputPIN, System.Windows.Forms.Button, Text: , 183875167
+dame2.c_Deposit, Text: c_Deposit, System.Windows.Forms.Button, Text: , 221698483
+dame2.d_ChoiceFinancial, Text: d_ChoiceFinancial, System.Windows.Forms.Button, Text: け KIT銀行, 257833039
+dame2.e_ChoiceInitial, Text: e_ChoiceInitial, System.Windows.Forms.Button, Text: マ, 283145023
+dame2.f_ChoiceBranch, Text: f_ChoiceBranch, System.Windows.Forms.Button, Text: 松ヶ崎支店 (マツガサキ), 318624350
+dame2.g_ChoiceType, Text: g_ChoiceType, System.Windows.Forms.Button, Text: 普通預金, 347058034
+dame2.h_InputAccount, Text: h_InputAccount, System.Windows.Forms.Button, Text: 3, 385474838
+dame2.h_InputAccount, Text: h_InputAccount, System.Windows.Forms.Button, Text: 1, 399024172
+dame2.h_InputAccount, Text: h_InputAccount, System.Windows.Forms.Button, Text: 2, 414797192
+dame2.h_InputAccount, Text: h_InputAccount, System.Windows.Forms.Button, Text: 2, 423321960
+dame2.h_InputAccount, Text: h_InputAccount, System.Windows.Forms.Button, Text: 5, 437113415
+dame2.h_InputAccount, Text: h_InputAccount, System.Windows.Forms.Button, Text: 0, 450531999
+dame2.h_InputAccount, Text: h_InputAccount, System.Windows.Forms.Button, Text: 5, 464357988
+dame2.h_InputAccount, Text: h_InputAccount, System.Windows.Forms.Button, Text: , 476979459
+dame2.I_InputMoney, Text: 振込金額入力, System.Windows.Forms.Button, Text: 1, 501178360
+dame2.I_InputMoney, Text: 振込金額入力, System.Windows.Forms.Button, Text: 万, 516221879
+dame2.I_InputMoney, Text: 振込金額入力, System.Windows.Forms.Button, Text: 3, 527350867
+dame2.I_InputMoney, Text: 振込金額入力, System.Windows.Forms.Button, Text: 千, 540571073
+dame2.I_InputMoney, Text: 振込金額入力, System.Windows.Forms.Button, Text: , 553494785
+dame2.j_Confirm, Text: 確認, System.Windows.Forms.Button, Text: , 573187775
+dame2.k_Thanks, Text: 終了, System.Windows.Forms.Button, Text: 他のお取引を始める, 589835995

@@ -1,0 +1,97 @@
+
+> Dataset <- readXL("//Mac/Home/Downloads/認知課題実験2_9班_10班.xlsx", rownames=FALSE, header=TRUE, na="", sheet="Task1_StroopA", 
++   stringsAsFactors=TRUE)
+
+> DatasetTask1 <- readXL("//Mac/Home/Downloads/認知課題実験2_9班_10班.xlsx", rownames=FALSE, header=TRUE, na="", sheet="Task1_StroopA", 
++   stringsAsFactors=TRUE)
+
+> with(DatasetTask1, (t.test(RT_0...2, RT_1...3, alternative='two.sided', conf.level=.95, paired=TRUE)))
+
+	Paired t-test
+
+data:  RT_0...2 and RT_1...3
+t = 2.0494, df = 13, p-value = 0.06117
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -0.0006507443  0.0246757376
+sample estimates:
+mean difference 
+      0.0120125 
+
+
+> with(DatasetTask1, (t.test(RT_0...8, RT_1...9, alternative='two.sided', conf.level=.95, paired=TRUE)))
+
+	Paired t-test
+
+data:  RT_0...8 and RT_1...9
+t = 1.7263, df = 13, p-value = 0.108
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -0.002555487  0.022879609
+sample estimates:
+mean difference 
+     0.01016206 
+
+
+> DatasetTask2 <- readXL("//Mac/Home/Downloads/認知課題実験2_9班_10班.xlsx", rownames=FALSE, header=TRUE, na="", sheet="Task2_StroopB", 
++   stringsAsFactors=TRUE)
+
+> with(DatasetTask2, (t.test(RT_0...2, RT_1...3, alternative='two.sided', conf.level=.95, paired=TRUE)))
+
+	Paired t-test
+
+data:  RT_0...2 and RT_1...3
+t = 3.4691, df = 13, p-value = 0.004153
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ 0.05063056 0.21778233
+sample estimates:
+mean difference 
+      0.1342064 
+
+
+> with(DatasetTask2, (t.test(RT_0...8, RT_1...9, alternative='two.sided', conf.level=.95, paired=TRUE)))
+
+	Paired t-test
+
+data:  RT_0...8 and RT_1...9
+t = 3.4203, df = 13, p-value = 0.004561
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ 0.04899447 0.21701309
+sample estimates:
+mean difference 
+      0.1330038 
+
+
+> DatasetTask3 <- readXL("//Mac/Home/Downloads/認知課題実験2_9班_10班.xlsx", rownames=FALSE, header=TRUE, na="", sheet="Task3_FlankerB", 
++   stringsAsFactors=TRUE)
+
+> with(DatasetTask3, (t.test(RT_0...2, RT_1...3, alternative='two.sided', conf.level=.95, paired=TRUE)))
+
+	Paired t-test
+
+data:  RT_0...2 and RT_1...3
+t = 2.2829, df = 13, p-value = 0.03991
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ 0.001193718 0.043297289
+sample estimates:
+mean difference 
+      0.0222455 
+
+
+> with(DatasetTask3, (t.test(RT_0...8, RT_1...9, alternative='two.sided', conf.level=.95, paired=TRUE)))
+
+	Paired t-test
+
+data:  RT_0...8 and RT_1...9
+t = 2.3732, df = 13, p-value = 0.03374
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ 0.002037817 0.043412621
+sample estimates:
+mean difference 
+     0.02272522 
+
+

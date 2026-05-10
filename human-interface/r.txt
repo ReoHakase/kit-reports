@@ -1,0 +1,316 @@
+> reo1 <- readXL("D:/subs.xlsx", rownames=FALSE, header=TRUE, na="", sheet="シート1", stringsAsFactors=TRUE)
+
+> editDataset(reo1)
+
+> with(reo1, (t.test(X60A, X60D, alternative='two.sided', conf.level=.95, paired=TRUE)))
+
+	Paired t-test
+
+data:  X60A and X60D
+t = -0.74008, df = 13, p-value = 0.4724
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -0.3128275  0.1531847
+sample estimates:
+mean difference 
+    -0.07982143 
+
+
+> with(reo1, (t.test(X120A, X120D, alternative='two.sided', conf.level=.95, paired=TRUE)))
+
+	Paired t-test
+
+data:  X120A and X120D
+t = -0.82301, df = 13, p-value = 0.4253
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -0.2959534  0.1326676
+sample estimates:
+mean difference 
+    -0.08164286 
+
+
+> with(reo1, (t.test(X180A, X180D, alternative='two.sided', conf.level=.95, paired=TRUE)))
+
+	Paired t-test
+
+data:  X180A and X180D
+t = -1.5783, df = 13, p-value = 0.1385
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -0.34737251  0.05408679
+sample estimates:
+mean difference 
+     -0.1466429 
+
+
+> with(reo1, (t.test(X240A, X240D, alternative='two.sided', conf.level=.95, paired=TRUE)))
+
+	Paired t-test
+
+data:  X240A and X240D
+t = -1.2893, df = 13, p-value = 0.2198
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -0.4391846  0.1108989
+sample estimates:
+mean difference 
+     -0.1641429 
+
+
+> with(reo1, (t.test(X300A, X300D, alternative='two.sided', conf.level=.95, paired=TRUE)))
+
+	Paired t-test
+
+data:  X300A and X300D
+t = -2.556, df = 13, p-value = 0.02392
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -0.46182771 -0.03874372
+sample estimates:
+mean difference 
+     -0.2502857 
+
+> reo3 <- readXL("D:/angle_i_a.xlsx", rownames=FALSE, header=TRUE, na="", sheet="シート1", stringsAsFactors=TRUE)
+
+> AnovaModel.5 <- aov(i ~ angle, data=reo3)
+
+> summary(AnovaModel.5)
+            Df Sum Sq Mean Sq F value      Pr(>F)    
+angle        4  31.20    7.80   10.99 0.000000719 ***
+Residuals   65  46.12    0.71                        
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+> with(reo3, numSummary(i, groups=angle, statistics=c("mean", "sd")))
+           mean        sd data:n
+120A -0.8277143 0.5646267     14
+180A -0.3033929 0.3760570     14
+240A  0.2828571 0.8251124     14
+300A  0.7185714 1.3133262     14
+60A  -1.0687500 0.8256395     14
+
+> local({
++   .Pairs <- glht(AnovaModel.5, linfct = mcp(angle = "Tukey"))
++   print(summary(.Pairs)) # pairwise tests
++   print(confint(.Pairs, level=0.95)) # confidence intervals
++   print(cld(.Pairs, level=0.05)) # compact letter display
++   old.oma <- par(oma=c(0, 5, 0, 0))
++   plot(confint(.Pairs))
++   par(old.oma)
++ })
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: aov(formula = i ~ angle, data = reo3)
+
+Linear Hypotheses:
+                 Estimate Std. Error t value Pr(>|t|)    
+180A - 120A == 0   0.5243     0.3184   1.647 0.473586    
+240A - 120A == 0   1.1106     0.3184   3.488 0.007642 ** 
+300A - 120A == 0   1.5463     0.3184   4.857 < 0.0001 ***
+60A - 120A == 0   -0.2410     0.3184  -0.757 0.941803    
+240A - 180A == 0   0.5863     0.3184   1.841 0.359238    
+300A - 180A == 0   1.0220     0.3184   3.210 0.016994 *  
+60A - 180A == 0   -0.7654     0.3184  -2.404 0.127253    
+300A - 240A == 0   0.4357     0.3184   1.369 0.649658    
+60A - 240A == 0   -1.3516     0.3184  -4.245 0.000689 ***
+60A - 300A == 0   -1.7873     0.3184  -5.614 < 0.0001 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+(Adjusted p values reported -- single-step method)
+
+
+	 Simultaneous Confidence Intervals
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: aov(formula = i ~ angle, data = reo3)
+
+Quantile = 2.8058
+95% family-wise confidence level
+ 
+
+Linear Hypotheses:
+                 Estimate lwr     upr    
+180A - 120A == 0  0.5243  -0.3689  1.4176
+240A - 120A == 0  1.1106   0.2173  2.0038
+300A - 120A == 0  1.5463   0.6530  2.4396
+60A - 120A == 0  -0.2410  -1.1343  0.6522
+240A - 180A == 0  0.5863  -0.3070  1.4795
+300A - 180A == 0  1.0220   0.1287  1.9152
+60A - 180A == 0  -0.7654  -1.6586  0.1279
+300A - 240A == 0  0.4357  -0.4576  1.3290
+60A - 240A == 0  -1.3516  -2.2449 -0.4583
+60A - 300A == 0  -1.7873  -2.6806 -0.8941
+
+120A 180A 240A 300A  60A 
+ "a" "ab" "bc"  "c"  "a" 
+
+
+--------
+
+
+> AnovaModel.6 <- aov(i ~ angle, data=reo3)
+
+> summary(AnovaModel.6)
+            Df Sum Sq Mean Sq F value      Pr(>F)    
+angle        4  31.20    7.80   10.99 0.000000719 ***
+Residuals   65  46.12    0.71                        
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+> with(reo3, numSummary(i, groups=angle, statistics=c("mean", "sd")))
+           mean        sd data:n
+120A -0.8277143 0.5646267     14
+180A -0.3033929 0.3760570     14
+240A  0.2828571 0.8251124     14
+300A  0.7185714 1.3133262     14
+60A  -1.0687500 0.8256395     14
+
+> local({
++   .Pairs <- glht(AnovaModel.6, linfct = mcp(angle = "Tukey"))
++   print(summary(.Pairs)) # pairwise tests
++   print(confint(.Pairs, level=0.95)) # confidence intervals
++   print(cld(.Pairs, level=0.05)) # compact letter display
++   old.oma <- par(oma=c(0, 5, 0, 0))
++   plot(confint(.Pairs))
++   par(old.oma)
++ })
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: aov(formula = i ~ angle, data = reo3)
+
+Linear Hypotheses:
+                 Estimate Std. Error t value Pr(>|t|)    
+180A - 120A == 0   0.5243     0.3184   1.647  0.47359    
+240A - 120A == 0   1.1106     0.3184   3.488  0.00756 ** 
+300A - 120A == 0   1.5463     0.3184   4.857  < 0.001 ***
+60A - 120A == 0   -0.2410     0.3184  -0.757  0.94180    
+240A - 180A == 0   0.5863     0.3184   1.841  0.35927    
+300A - 180A == 0   1.0220     0.3184   3.210  0.01704 *  
+60A - 180A == 0   -0.7654     0.3184  -2.404  0.12727    
+300A - 240A == 0   0.4357     0.3184   1.369  0.64968    
+60A - 240A == 0   -1.3516     0.3184  -4.245  < 0.001 ***
+60A - 300A == 0   -1.7873     0.3184  -5.614  < 0.001 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+(Adjusted p values reported -- single-step method)
+
+
+	 Simultaneous Confidence Intervals
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: aov(formula = i ~ angle, data = reo3)
+
+Quantile = 2.8065
+95% family-wise confidence level
+ 
+
+Linear Hypotheses:
+                 Estimate lwr     upr    
+180A - 120A == 0  0.5243  -0.3692  1.4178
+240A - 120A == 0  1.1106   0.2171  2.0041
+300A - 120A == 0  1.5463   0.6528  2.4398
+60A - 120A == 0  -0.2410  -1.1345  0.6525
+240A - 180A == 0  0.5863  -0.3073  1.4798
+300A - 180A == 0  1.0220   0.1285  1.9155
+60A - 180A == 0  -0.7654  -1.6589  0.1281
+300A - 240A == 0  0.4357  -0.4578  1.3292
+60A - 240A == 0  -1.3516  -2.2451 -0.4581
+60A - 300A == 0  -1.7873  -2.6808 -0.8938
+
+120A 180A 240A 300A  60A 
+ "a" "ab" "bc"  "c"  "a" 
+
+> reo4 <- readXL("D:/angle_i_d.xlsx", rownames=FALSE, header=TRUE, na="", sheet="シート1", stringsAsFactors=TRUE)
+
+> AnovaModel.7 <- aov(i ~ angle, data=reo4)
+
+> summary(AnovaModel.7)
+            Df Sum Sq Mean Sq F value     Pr(>F)    
+angle        4  37.13   9.283   9.384 0.00000475 ***
+Residuals   65  64.30   0.989                       
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+> with(reo4, numSummary(i, groups=angle, statistics=c("mean", "sd")))
+           mean        sd data:n
+120D -0.7460714 0.5453075     14
+180D -0.1567500 0.4078195     14
+240D  0.4470000 1.1456121     14
+300D  0.9688571 1.5887000     14
+60D  -0.9889286 0.8038751     14
+
+> local({
++   .Pairs <- glht(AnovaModel.7, linfct = mcp(angle = "Tukey"))
++   print(summary(.Pairs)) # pairwise tests
++   print(confint(.Pairs, level=0.95)) # confidence intervals
++   print(cld(.Pairs, level=0.05)) # compact letter display
++   old.oma <- par(oma=c(0, 5, 0, 0))
++   plot(confint(.Pairs))
++   par(old.oma)
++ })
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: aov(formula = i ~ angle, data = reo4)
+
+Linear Hypotheses:
+                 Estimate Std. Error t value Pr(>|t|)    
+180D - 120D == 0   0.5893     0.3759   1.568  0.52321    
+240D - 120D == 0   1.1931     0.3759   3.174  0.01894 *  
+300D - 120D == 0   1.7149     0.3759   4.562  < 0.001 ***
+60D - 120D == 0   -0.2429     0.3759  -0.646  0.96679    
+240D - 180D == 0   0.6038     0.3759   1.606  0.49903    
+300D - 180D == 0   1.1256     0.3759   2.994  0.03071 *  
+60D - 180D == 0   -0.8322     0.3759  -2.214  0.18770    
+300D - 240D == 0   0.5219     0.3759   1.388  0.63735    
+60D - 240D == 0   -1.4359     0.3759  -3.820  0.00267 ** 
+60D - 300D == 0   -1.9578     0.3759  -5.208  < 0.001 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+(Adjusted p values reported -- single-step method)
+
+
+	 Simultaneous Confidence Intervals
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: aov(formula = i ~ angle, data = reo4)
+
+Quantile = 2.8058
+95% family-wise confidence level
+ 
+
+Linear Hypotheses:
+                 Estimate lwr      upr     
+180D - 120D == 0  0.58932 -0.46546  1.64410
+240D - 120D == 0  1.19307  0.13829  2.24785
+300D - 120D == 0  1.71493  0.66015  2.76971
+60D - 120D == 0  -0.24286 -1.29764  0.81193
+240D - 180D == 0  0.60375 -0.45103  1.65853
+300D - 180D == 0  1.12561  0.07082  2.18039
+60D - 180D == 0  -0.83218 -1.88696  0.22260
+300D - 240D == 0  0.52186 -0.53293  1.57664
+60D - 240D == 0  -1.43593 -2.49071 -0.38115
+60D - 300D == 0  -1.95779 -3.01257 -0.90300
+
+120D 180D 240D 300D  60D 
+ "a" "ab" "bc"  "c"  "a"
+
+
